@@ -68,6 +68,14 @@ Sometimes those solutions become companies or products.
   <img alt="A paddle bounces a ball to break green squares from James’s GitHub contribution graph" src="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-breakout.svg">
 </picture>
 
+### Tetris Replay
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-tetris-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-tetris.svg">
+  <img alt="Falling blocks replay James’s GitHub contribution calendar week by week" src="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-tetris.svg">
+</picture>
+
 ## What I'm building
 
 🤖 **AI agents** that actually do work  
