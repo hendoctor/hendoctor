@@ -68,14 +68,6 @@ Sometimes those solutions become companies or products.
   <img alt="A paddle bounces a ball to break green squares from James’s GitHub contribution graph" src="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-breakout.svg">
 </picture>
 
-### Pinball
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-pinball-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-pinball.svg">
-  <img alt="A pinball scores hits across James’s GitHub contribution calendar" src="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-pinball.svg">
-</picture>
-
 ### Root Run
 
 <picture>

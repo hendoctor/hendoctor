@@ -387,118 +387,6 @@ def render_root_run(tiles, user: str, dark: bool) -> str:
     return "\n".join(result) + "\n"
 
 
-def render_pinball(tiles, user: str, dark: bool) -> str:
-    """Light up the actual contribution calendar with a looping pinball run."""
-    bg, border, empty, greens, _, ink = DARK if dark else LIGHT
-    accent, shot, rail = ("#ffd479", "#fff4cb", "#b88a39") if dark else ("#a55303", "#e58b15", "#b57536")
-    top, height = 52, 168
-    cols = 1 + max((c for c, _, _ in tiles), default=0)
-    width = max(292, 2 * MARGIN + cols * STEP)
-    bottom = top + 6 * STEP + SIZE
-    track_y = bottom + 11
-    launcher_x = MARGIN + SIZE / 2
-    launch_start = (launcher_x, height - 13)
-    launch_exit = (launcher_x, track_y)
-    active = sorted((c, r, level) for c, r, level in tiles if level)
-    targets = sorted(active, key=lambda p: (p[0], p[1] if p[0] % 2 == 0 else -p[1]))
-
-    def center(c, r):
-        return MARGIN + c * STEP + SIZE / 2, top + r * STEP + SIZE / 2
-
-    def fmt(x):
-        return f"{x:.3f}".rstrip("0").rstrip(".")
-
-    # Start under the calendar at the plunger; zigzag across populated columns.
-    # Edges of consecutive columns naturally supply a longer, lateral bank shot.
-    points = [(0., *launch_start), (.32, *launch_start),
-              (.46, *launch_exit)]
-    hits = {}
-    t = .46
-    previous = launch_exit
-    if targets:
-        speed = 112 + 1.0 * len(targets)
-        for c, r, _ in targets:
-            x, y = center(c, r)
-            t += max(.077, hypot(x - previous[0], y - previous[1]) / speed)
-            points.append((t, x, y))
-            hits[c, r] = t
-            previous = x, y
-        # Drop below the board, then return along a separate lane, not through
-        # the calendar cells; the loop closes in the pocket.
-        t += max(.12, abs(track_y - previous[1]) / speed)
-        points.append((t, previous[0], track_y))
-        if previous[0] != launcher_x:
-            t += max(.16, abs(previous[0] - launcher_x) / (speed * 1.9))
-            points.append((t, launcher_x, track_y))
-        t += .18
-        points.append((t, *launch_start))
-    span = t + .85
-    points.append((span, *launch_start))
-
-    def times(*values):
-        return ";".join(f"{x / span:.6f}" for x in values)
-
-    result = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        f'<title id="title">Contribution Pinball for {escape(user)}</title>',
-        f'<desc id="desc">A pinball lights up {len(active)} real contribution dates. '
-        'The underlying calendar and the intensity of each day are unchanged.</desc>',
-        '<style>@media(prefers-reduced-motion:reduce){.animated{display:none}}</style>',
-        f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="10" fill="{bg}" stroke="{border}"/>',
-        f'<g fill="{ink}" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">'
-        f'<text x="{MARGIN}" y="31" font-size="22" font-weight="700" letter-spacing="1.4">PINBALL</text>'
-        f'<text x="{width-MARGIN}" y="30" font-size="16" font-weight="600" text-anchor="end">'
-        f'{len(active)} BUMPERS</text></g>',
-        f'<path d="M{MARGIN-5} 44H{width-MARGIN+4}M{MARGIN-5} 44V{bottom+4}'
-        f'M{width-MARGIN+4} 44V{bottom+4}" fill="none" stroke="{border}" stroke-width="1.4"/>',
-        f'<path d="M{MARGIN-3} {track_y}H{width-MARGIN+3}" fill="none" '
-        f'stroke="{rail}" stroke-opacity=".52" stroke-width="1" stroke-dasharray="3 4"/>',
-        f'<path d="M{launcher_x-8} {track_y+1}v14h16v-14" fill="none" '
-        f'stroke="{rail}" stroke-width="1" stroke-opacity=".76"/>',
-        f'<path d="M{width-MARGIN-48} {height-14}l18 6m12 0l18-6" fill="none" '
-        f'stroke="{rail}" stroke-width="2.6" stroke-linecap="round"/>',
-        '<g class="static">',
-    ]
-    for c, r, level in sorted(tiles):
-        x, y = MARGIN + c * STEP, top + r * STEP
-        if level:
-            result.append(
-                f'<rect class="day" data-week="{c}" data-day="{r}" data-level="{level}" '
-                f'x="{x}" y="{y}" width="{SIZE}" height="{SIZE}" rx="2" fill="{greens[level-1]}"/>')
-            if level >= 3:
-                cx, cy = center(c, r)
-                result.append(f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{1.5 if level == 4 else .9}" '
-                              f'fill="{bg}" opacity="{.58 if level == 4 else .31}"/>')
-        else:
-            result.append(f'<rect class="gap" x="{x}" y="{y}" width="{SIZE}" height="{SIZE}" '
-                          f'rx="2" fill="{empty}" opacity=".36"/>')
-    result.append('</g>')
-    if targets:
-        result.append('<g class="animated">')
-        for c, r, level in active:
-            cx, cy = center(c, r)
-            at = hits[c, r]
-            result.append(
-                f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{5.5 + .45 * level:g}" fill="none" '
-                f'stroke="{shot}" stroke-width="{1.1 + .26 * level:.2f}" opacity="0">'
-                f'<animate attributeName="opacity" values="0;0;{.52 + .12 * level:g};0;0" '
-                f'keyTimes="{times(0, at-.025, at, at+.37, span)}" '
-                f'dur="{span:.3f}s" repeatCount="indefinite"/></circle>')
-        result.extend([
-            f'<g><circle r="4.4" fill="{shot}" opacity=".26"/>'
-            f'<circle r="2.65" fill="{shot}" stroke="{accent}" stroke-width=".7"/>'
-            '<circle cx="-.6" cy="-.7" r=".75" fill="#ffffff" opacity=".82"/>',
-            '<animateTransform attributeName="transform" type="translate" calcMode="linear" '
-            f'values="{";".join(f"{fmt(x)} {fmt(y)}" for _, x, y in points)}" '
-            f'keyTimes="{times(*(value for value, _, _ in points))}" '
-            f'dur="{span:.3f}s" repeatCount="indefinite"/></g>',
-            '</g>',
-        ])
-    result.append('</svg>')
-    return "\n".join(result) + "\n"
-
-
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--user", required=True)
@@ -511,9 +399,8 @@ def main():
             for name, dark in [("github-breakout.svg", False), ("github-breakout-dark.svg", True)]}
     svgs.update({name: render_snake(tiles, args.user, dark)
                  for name, dark in [("github-snake.svg", False), ("github-snake-dark.svg", True)]})
-    for name, renderer in (("pinball", render_pinball), ("root-run", render_root_run)):
-        for suffix, dark in (("", False), ("-dark", True)):
-            svgs[f"github-{name}{suffix}.svg"] = renderer(tiles, args.user, dark)
+    svgs.update({name: render_root_run(tiles, args.user, dark)
+                 for name, dark in [("github-root-run.svg", False), ("github-root-run-dark.svg", True)]})
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, body in svgs.items():
         (args.output_dir / name).write_text(body, encoding="utf-8")
