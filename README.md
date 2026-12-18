@@ -125,6 +125,8 @@ Building a mobile-first product and ingredient lookup experience for families. O
 
 At CSCS, I work on supply-chain applications, partner experiences, and data platforms. The goal is to connect people, information, and decisions while giving the team clear ownership from implementation through ongoing operation.
 
+[Explore CSCS ATLAS →](https://atlas.cscscoop.com/)
+
 ### 🌱 RootedAI
 
 Helping organizations identify worthwhile opportunities for AI, build the applications and integrations around them, and support adoption and ongoing improvement. Strategy, engineering, and the people using the system all belong in the same conversation.
