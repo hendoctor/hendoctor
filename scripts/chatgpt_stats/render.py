@@ -170,7 +170,7 @@ def _snapshot_is_stale(fetched_at: datetime, observed_now: datetime) -> bool:
 
 
 def _manual_work_display(section: str) -> dict[str, str] | None:
-    """Read only the five safe Work display cells from the existing activity table."""
+    """Read the five Work aggregates and optional Last Sync from the activity table."""
     lines = section.splitlines()
     headers = [i for i, line in enumerate(lines) if line.strip() == "| Metric | Personal | Work |"]
     if not headers:
@@ -179,11 +179,15 @@ def _manual_work_display(section: str) -> dict[str, str] | None:
         raise ValidationError("The existing activity section has multiple Work tables")
     labels = dict(TABLE_METRICS)
     display: dict[str, str] = {}
+    sync_cells: list[str] = []
     for line in lines[headers[0]+1:]:
         if not line.strip().startswith("|"):
             break
         cells = [part.strip() for part in line.strip().strip("|").split("|")]
-        if not cells or cells[0] not in labels:
+        if cells[0] == "Last Sync":
+            sync_cells.append(cells[2] if len(cells) == 3 else "")
+            continue
+        if cells[0] not in labels:
             continue
         label = cells[0]
         key = labels[label]
@@ -200,6 +204,15 @@ def _manual_work_display(section: str) -> dict[str, str] | None:
         display[key] = value
     if set(display) != set(SUMMARY_FIELDS):
         raise ValidationError("The existing Work display table is incomplete")
+    if len(sync_cells) == 1:
+        value = sync_cells[0]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC", value, re.ASCII):
+            try:
+                datetime.strptime(value, "%Y-%m-%d %H:%M UTC")
+            except ValueError:
+                pass  # Invalid calendar date: retain the normal Not synced fallback.
+            else:
+                display["lastSync"] = value
     return display
 
 
@@ -226,11 +239,14 @@ def render_section(
         if _work_display is not None and accounts[1]["source"] != "account/usage/read":
             values[1] = _work_display[key]
         rows.append((label, values))
-    rows.append(("Last Sync", [
+    last_sync = [
         _parse_utc(account["fetchedAt"], "fetchedAt").strftime("%Y-%m-%d %H:%M UTC")
         if account["source"] == "account/usage/read" else "Not synced"
         for account in accounts
-    ]))
+    ]
+    if _work_display is not None and accounts[1]["source"] != "account/usage/read":
+        last_sync[1] = _work_display.get("lastSync", "Not synced")
+    rows.append(("Last Sync", last_sync))
     lines.extend(f"| {label} | {values[0]} | {values[1]} |" for label, values in rows)
     if any(account["source"] == "screenshot" for account in accounts):
         footer = (
@@ -263,7 +279,8 @@ def update_readme(
         raise ValidationError("README markers are reversed")
     newline = "\r\n" if readme_text.startswith("\r\n", start) else "\n"
     # Public README values for an unauthenticated Work column may have been
-    # edited manually. Keep the display, not a guessed timestamp or JSON change.
+    # edited by a separate refresh. Preserve its display values and verified UTC
+    # timestamp, never inventing a timestamp or changing public JSON.
     validate_data(data, now=now)
     work = data["accounts"]["work"]
     work_display = None if work["source"] == "account/usage/read" else _manual_work_display(readme_text[start:end])
