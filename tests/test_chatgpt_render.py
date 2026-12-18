@@ -139,14 +139,15 @@ class ValidationTests(unittest.TestCase):
 
 
 class RenderingTests(unittest.TestCase):
-    def test_snapshot_keeps_original_displays_badges_and_explicit_sources(self):
+    def test_snapshot_keeps_original_displays_without_fabricating_sync_times(self):
         section = renderer.render_section(snapshot_data(), now=NOW)
         self.assertIn("| Lifetime tokens | 9B | 3.8B |", section)
         self.assertIn("| Peak tokens | 680.5M | 160.6M |", section)
         self.assertIn("| Longest task | 2d 9h | 6d 13h |", section)
         self.assertIn("| Streak at last sync | 48 days | 58 days |", section)
-        self.assertEqual(section.count("Manual screenshot snapshot"), 2)
-        self.assertIn("| Last recorded | 2026-11-11 00:00 UTC | 2026-11-11 00:00 UTC |", section)
+        self.assertNotIn("| Source |", section)
+        self.assertNotIn("| Freshness |", section)
+        self.assertIn("| Last Sync | Not synced | Not synced |", section)
         self.assertIn("Screenshot values are manually transcribed, rounded display values.", section)
         self.assertIn("Personal_ChatGPT-9B_lifetime_tokens-166534", section)
         self.assertIn("Work_ChatGPT-3.8B_lifetime_tokens-0078D4", section)
@@ -160,7 +161,8 @@ class RenderingTests(unittest.TestCase):
         self.assertIn("| Lifetime tokens | 9,123,456,789 | 3.8B |", section)
         self.assertIn("| Longest task | 2d 9h 1s | 6d 13h |", section)
         self.assertIn("| Streak at last sync | 1 day | 58 days |", section)
-        self.assertIn("| Source | ChatGPT account usage | Manual screenshot snapshot |", section)
+        self.assertIn("| Last Sync | 2026-11-11 00:00 UTC | Not synced |", section)
+        self.assertNotIn("| Source |", section)
         self.assertNotIn("account/usage/read", section)
         self.assertIn("Screenshot values are manually transcribed, rounded display values.", section)
         self.assertIn("9%2C123%2C456%2C789_lifetime_tokens", section)
@@ -189,8 +191,48 @@ class RenderingTests(unittest.TestCase):
         data = snapshot_data()
         data["accounts"]["personal"]["fetchedAt"] = "2026-11-09T11:59:59Z"
         data["accounts"]["work"]["fetchedAt"] = "2026-11-09T12:00:00Z"
-        section = renderer.render_section(data, now=NOW)
-        self.assertIn("| Freshness | **Stale (>48h)** | Recorded within 48h |", section)
+        self.assertTrue(renderer._snapshot_is_stale(renderer._parse_utc(data["accounts"]["personal"]["fetchedAt"], "test"), NOW))
+        self.assertFalse(renderer._snapshot_is_stale(renderer._parse_utc(data["accounts"]["work"]["fetchedAt"], "test"), NOW))
+        self.assertNotIn("| Freshness |", renderer.render_section(data, now=NOW))
+
+    def test_manual_work_aggregates_survive_refresh_without_timestamp_or_data_changes(self):
+        data = with_personal_api()
+        original_data = deepcopy(data)
+        existing = renderer.update_readme(readme("\r\n"), data, now=NOW)
+        existing = existing.replace("| 3.8B |", "| 4.5B |").replace(
+            "| Longest streak | 48 days | 58 days |", "| Longest streak | 48 days | 62 days |"
+        ).replace("| Streak at last sync | 1 day | 58 days |", "| Streak at last sync | 1 day | 21 days |")
+        refreshed = renderer.update_readme(existing, data, now=NOW)
+        self.assertEqual(existing, refreshed)
+        self.assertIn("| Lifetime tokens | 9,123,456,789 | 4.5B |", refreshed)
+        self.assertIn("| Longest streak | 48 days | 62 days |", refreshed)
+        self.assertIn("| Streak at last sync | 1 day | 21 days |", refreshed)
+        self.assertIn("| Last Sync | 2026-11-11 00:00 UTC | Not synced |", refreshed)
+        self.assertIn("Work_ChatGPT-3.8B_lifetime_tokens-0078D4", refreshed)
+        self.assertEqual(data, original_data)
+
+    def test_work_api_values_override_old_manual_display_only_with_verified_sync(self):
+        data = with_personal_api()
+        existing = renderer.update_readme(readme(), data, now=NOW).replace("| 3.8B |", "| 4.5B |")
+        work = data["accounts"]["work"]
+        work["source"] = "account/usage/read"
+        work["fetchedAt"] = "2026-11-11T09:00:00Z"
+        work.pop("snapshotDisplay")
+        work["summary"] = dict(zip(renderer.SUMMARY_FIELDS, (5_000_000_000, 680_500_001, 205_201, 1, 48)))
+        refreshed = renderer.update_readme(existing, data, now=NOW)
+        self.assertIn("| Lifetime tokens | 9,123,456,789 | 5,000,000,000 |", refreshed)
+        self.assertIn("| Last Sync | 2026-11-11 00:00 UTC | 2026-11-11 09:00 UTC |", refreshed)
+
+    def test_malformed_manual_work_cells_do_not_get_published_or_overwritten(self):
+        data = with_personal_api()
+        previous = renderer.update_readme(readme(), data, now=NOW)
+        for modified in (
+            previous.replace("| 3.8B |", "| [unsafe](https://example.invalid) |"),
+            previous.replace("| 3.8B |", "| a | b |"),
+            previous.replace("| Lifetime tokens | 9,123,456,789 | 3.8B |\n", ""),
+        ):
+            with self.assertRaises(renderer.ValidationError):
+                renderer.update_readme(modified, data, now=NOW)
 
     def test_update_preserves_everything_outside_markers_and_is_idempotent(self):
         for newline in ("\n", "\r\n"):

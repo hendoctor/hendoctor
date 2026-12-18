@@ -30,6 +30,13 @@ SUMMARY_FIELDS = (
     "currentStreakDays",
     "longestStreakDays",
 )
+TABLE_METRICS = (
+    ("Lifetime tokens", "lifetimeTokens"),
+    ("Peak tokens", "peakDailyTokens"),
+    ("Longest task", "longestRunningTurnSec"),
+    ("Longest streak", "longestStreakDays"),
+    ("Streak at last sync", "currentStreakDays"),
+)
 ACCOUNT_NAMES = ("personal", "work")
 ACCOUNT_FIELDS = {"source", "fetchedAt", "profileHandle", "summary"}
 UTC_PATTERN = re.compile(
@@ -157,7 +164,48 @@ def _profile(account: dict[str, Any]) -> str:
     return f"`{handle}`"
 
 
-def render_section(data: Any, *, now: datetime | str | None = None) -> str:
+def _snapshot_is_stale(fetched_at: datetime, observed_now: datetime) -> bool:
+    """Keep the 48-hour freshness check available for internal use, not presentation."""
+    return observed_now - fetched_at > timedelta(hours=48)
+
+
+def _manual_work_display(section: str) -> dict[str, str] | None:
+    """Read only the five safe Work display cells from the existing activity table."""
+    lines = section.splitlines()
+    headers = [i for i, line in enumerate(lines) if line.strip() == "| Metric | Personal | Work |"]
+    if not headers:
+        return None
+    if len(headers) != 1:
+        raise ValidationError("The existing activity section has multiple Work tables")
+    labels = dict(TABLE_METRICS)
+    display: dict[str, str] = {}
+    for line in lines[headers[0]+1:]:
+        if not line.strip().startswith("|"):
+            break
+        cells = [part.strip() for part in line.strip().strip("|").split("|")]
+        if not cells or cells[0] not in labels:
+            continue
+        label = cells[0]
+        key = labels[label]
+        if len(cells) != 3 or key in display:
+            raise ValidationError("An existing Work display cell is malformed or repeated")
+        value = cells[2]
+        pattern = (
+            TOKEN_DISPLAY_PATTERN if key in ("lifetimeTokens", "peakDailyTokens")
+            else DURATION_DISPLAY_PATTERN if key == "longestRunningTurnSec"
+            else DAYS_DISPLAY_PATTERN
+        )
+        if not pattern.fullmatch(value):
+            raise ValidationError("An existing Work display cell is not a valid public aggregate")
+        display[key] = value
+    if set(display) != set(SUMMARY_FIELDS):
+        raise ValidationError("The existing Work display table is incomplete")
+    return display
+
+
+def render_section(
+    data: Any, *, now: datetime | str | None = None, _work_display: dict[str, str] | None = None
+) -> str:
     """Return the stats section without marker comments or a trailing newline."""
     observed_now = _resolve_now(now)
     validate_data(data, now=observed_now)
@@ -173,26 +221,15 @@ def render_section(data: Any, *, now: datetime | str | None = None) -> str:
         )
     lines += ["", "| Metric | Personal | Work |", "| --- | --- | --- |"]
     rows = [("Profile", [_profile(account) for account in accounts])]
-    for label, key in (
-        ("Lifetime tokens", "lifetimeTokens"),
-        ("Peak tokens", "peakDailyTokens"),
-        ("Longest task", "longestRunningTurnSec"),
-        ("Longest streak", "longestStreakDays"),
-        ("Streak at last sync", "currentStreakDays"),
-    ):
-        rows.append((label, [_metric(account, key) for account in accounts]))
-    rows.append(("Source", [
-        "Manual screenshot snapshot" if account["source"] == "screenshot"
-        else "ChatGPT account usage" for account in accounts
-    ]))
-    timestamps = [_parse_utc(account["fetchedAt"], "fetchedAt") for account in accounts]
-    rows.append(("Last recorded", [
-        timestamp.strftime("%Y-%m-%d %H:%M UTC")
-        for timestamp in timestamps
-    ]))
-    rows.append(("Freshness", [
-        "**Stale (>48h)**" if observed_now - timestamp > timedelta(hours=48)
-        else "Recorded within 48h" for timestamp in timestamps
+    for label, key in TABLE_METRICS:
+        values = [_metric(account, key) for account in accounts]
+        if _work_display is not None and accounts[1]["source"] != "account/usage/read":
+            values[1] = _work_display[key]
+        rows.append((label, values))
+    rows.append(("Last Sync", [
+        _parse_utc(account["fetchedAt"], "fetchedAt").strftime("%Y-%m-%d %H:%M UTC")
+        if account["source"] == "account/usage/read" else "Not synced"
+        for account in accounts
     ]))
     lines.extend(f"| {label} | {values[0]} | {values[1]} |" for label, values in rows)
     if any(account["source"] == "screenshot" for account in accounts):
@@ -225,7 +262,12 @@ def update_readme(
     if end < start:
         raise ValidationError("README markers are reversed")
     newline = "\r\n" if readme_text.startswith("\r\n", start) else "\n"
-    section = render_section(data, now=now).replace("\n", newline)
+    # Public README values for an unauthenticated Work column may have been
+    # edited manually. Keep the display, not a guessed timestamp or JSON change.
+    validate_data(data, now=now)
+    work = data["accounts"]["work"]
+    work_display = None if work["source"] == "account/usage/read" else _manual_work_display(readme_text[start:end])
+    section = render_section(data, now=now, _work_display=work_display).replace("\n", newline)
     return readme_text[:start] + newline + section + newline + readme_text[end:]
 
 
