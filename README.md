@@ -50,7 +50,6 @@ Sometimes those solutions become companies or products.
 | Longest streak | 85 days | 62 days |
 | Streak at last sync | 85 days | 21 days |
 | Source | ChatGPT account usage | ChatGPT profile snapshot |
-| Last recorded | 2026-12-18 11:07 UTC | 2026-12-18 |
 | Freshness | Recorded within 48h | **Stale (>48h)** |
 
 *Screenshot values are manually transcribed, rounded display values. Account usage values reflect their latest successful refresh; missing metrics are unavailable. Streaks reflect the last recorded sync.*
