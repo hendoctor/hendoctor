@@ -49,7 +49,7 @@ Sometimes those solutions become companies or products.
 | Longest task | 2d 9h 10m 10s | 6d 13h |
 | Longest streak | 85 days | 62 days |
 | Streak at last sync | 85 days | 21 days |
-| Last Sync | 2026-12-18 11:07 UTC | Not synced |
+| Last Sync | 2026-12-18 11:07 UTC | 2026-12-18 12:01 UTC |
 
 *Screenshot values are manually transcribed, rounded display values. Account usage values reflect their latest successful refresh; missing metrics are unavailable. Streaks reflect the last recorded sync.*
 <!-- CHATGPT_ACTIVITY_END -->
