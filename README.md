@@ -52,8 +52,6 @@ Sometimes those solutions become companies or products.
 
 ## Contribution arcade
 
-Two ways to play back the same [GitHub contribution calendar](https://github.com/hendoctor#contribution-graph). The workflow checks for updates every 15 minutes; GitHub’s graph can take longer to catch up.
-
 ### Snake
 
 <picture>

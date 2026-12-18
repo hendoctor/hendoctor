@@ -154,6 +154,106 @@ def render(tiles, user: str, dark: bool) -> str:
     return "\n".join(result) + "\n"
 
 
+def snake_route(columns: int) -> list[tuple[int, int]]:
+    """A closed 7-row tour, visiting each cell once without leaving the grid."""
+    if columns < 2:
+        raise ValueError("Expected at least two calendar columns")
+    # Weave vertically; the top strip closes the loop. With an odd
+    # width, detour across the last two columns and make one adjacent
+    # diagonal at the top corner.
+    even_last = columns - 1 - columns % 2
+    if columns % 2:
+        last = columns - 1
+        route = [(0, 0)] + [(0, row) for row in range(1, 7)]
+        for col in range(1, even_last):
+            rows = range(6, 0, -1) if col % 2 else range(1, 7)
+            route.extend((col, row) for row in rows)
+        route.append((even_last, 6))
+        for high in (6, 4, 2):
+            route.extend([(last, high), (last, high - 1), (even_last, high - 1)])
+            if high > 2:
+                route.append((even_last, high - 2))
+        route.extend([(last, 0), (even_last, 0)])
+        route.extend((col, 0) for col in range(even_last - 1, 0, -1))
+    else:
+        route = [(0, 0)] + [(0, row) for row in range(1, 7)]
+        for col in range(1, columns):
+            rows = range(6, 0, -1) if col % 2 else range(1, 7)
+            route.extend((col, row) for row in rows)
+        route.extend((col, 0) for col in range(columns - 1, 0, -1))
+    if len(route) != columns * 7 or len(set(route)) != len(route):
+        raise ValueError("Snake route must visit every cell exactly once")
+    if any(not (0 <= col < columns and 0 <= row < 7) for col, row in route):
+        raise ValueError("Snake route left the calendar")
+    if any(max(abs(a - c), abs(b - d)) != 1
+           for (a, b), (c, d) in zip(route, route[1:] + route[:1])):
+        raise ValueError("Snake route contains a non-adjacent step")
+    return route
+
+
+def render_snake(tiles, user: str, dark: bool) -> str:
+    _, _, blank, greens, _, _ = DARK if dark else LIGHT
+    border = "#ffffff0d" if dark else "#1b1f230a"
+    accent = "#a475f9" if dark else "#8250df"
+    cols = 1 + max(col for col, _, _ in tiles)
+    route = snake_route(cols)
+    total_steps = len(route)
+    seconds_per_step = 0.085
+    duration = total_steps * seconds_per_step
+    step_by_cell = {cell: i for i, cell in enumerate(route)}
+    width = cols * 16
+    colors = (blank,) + greens
+    def fmt(n):
+        return f"{n:.7f}".rstrip("0").rstrip(".") or "0"
+    def box(col, row, fill, extra=""):
+        return (f'<rect x="{2+16*col}" y="{2+16*row}" width="12" height="12" '
+                f'rx="2" fill="{fill}" stroke="{border}"{extra}')
+    result = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width+32}" height="142" viewBox="-16 -15 {width+32} 142" role="img" aria-labelledby="title description">',
+        f'<title id="title">Contribution Snake for {escape(user)}</title>',
+        '<desc id="description">A purple snake stays inside the public GitHub contribution calendar and eats the green tiles.</desc>',
+        '<style>@media(prefers-reduced-motion:reduce){.animated{display:none}.static{display:inline!important}}</style>',
+        '<g class="static" style="display:none">',
+    ]
+    result.extend(box(col,row,colors[level],"/>") for col,row,level in tiles)
+    result.extend(["</g>", '<g class="animated">'])
+    for col,row,level in tiles:
+        result.append(box(col,row,blank,"/>"))
+        if level:
+            hit = step_by_cell[col,row]
+            key_times = (f"0;{fmt(.25/total_steps)};1" if hit == 0 else
+                         f"0;{fmt(hit/total_steps)};{fmt((hit+.25)/total_steps)};1")
+            values = "1;0;0" if hit == 0 else "1;1;0;0"
+            result.append(box(col,row,colors[level],">") +
+                          f'<animate attributeName="opacity" values="{values}" keyTimes="{key_times}" '
+                          f'dur="{fmt(duration)}s" repeatCount="indefinite"/></rect>')
+    # Each segment is behind the head along the same path. Sample its exact turn
+    # times as well as both loop endpoints, so SVG's linear interpolation stays
+    # continuous instead of cutting corners or jumping out of the calendar.
+    for i in range(4, -1, -1):
+        offset = 0.52*i
+        shift = offset % 1
+        samples = [0] + [j+shift for j in range(total_steps) if j+shift>0] + [total_steps]
+        values = []
+        for t in samples:
+            location = (t-offset) % total_steps
+            k = int(location)
+            fraction = location-k
+            a,b = route[k % total_steps],route[(k+1) % total_steps]
+            x = 8+16*(a[0]+(b[0]-a[0])*fraction)
+            y = 8+16*(a[1]+(b[1]-a[1])*fraction)
+            values.append(f"{fmt(x)} {fmt(y)}")
+        size = 12-0.65*i
+        r = size/2
+        result.append(f'<rect id="s{i}" x="-{fmt(r)}" y="-{fmt(r)}" width="{fmt(size)}" '
+                      f'height="{fmt(size)}" rx="{fmt(r*.72)}" fill="{accent}">'
+                      f'<animateTransform attributeName="transform" type="translate" '
+                      f'values="{";".join(values)}" keyTimes="{";".join(fmt(t/total_steps) for t in samples)}" '
+                      f'dur="{fmt(duration)}s" repeatCount="indefinite"/></rect>')
+    result.extend(["</g>", "</svg>"])
+    return "\n".join(result) + "\n"
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--user", required=True)
@@ -164,6 +264,8 @@ def main():
                            if args.input_html else public_calendar(args.user))
     svgs = {name: render(tiles, args.user, dark)
             for name, dark in [("github-breakout.svg", False), ("github-breakout-dark.svg", True)]}
+    svgs.update({name: render_snake(tiles, args.user, dark)
+                 for name, dark in [("github-snake.svg", False), ("github-snake-dark.svg", True)]})
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, body in svgs.items():
         (args.output_dir / name).write_text(body, encoding="utf-8")
