@@ -256,12 +256,13 @@ def render_snake(tiles, user: str, dark: bool) -> str:
 
 def render_root_run(tiles, user: str, dark: bool) -> str:
     """Grow a little root system from one seed into the real contribution grid."""
-    bg, border, _, greens, _, ink = DARK if dark else LIGHT
+    bg, border, _, greens, _, _ = DARK if dark else LIGHT
     soil = "#537c58" if dark else "#6c8055"
     twig = "#66936b" if dark else "#829e70"
     seed_fill = "#eab881" if dark else "#9c5541"
     canopy_fill = "#329b66" if dark else "#56a568"
     top, soil_y, height = 60, 156, 177
+    page_top = 23  # Trim the old title gutter; leave the seed and canopy clearance.
     columns = 1 + max(c for c, _, _ in tiles)
     width = max(330, 2 * MARGIN + columns * STEP)
     origin = width / 2
@@ -351,18 +352,15 @@ def render_root_run(tiles, user: str, dark: bool) -> str:
         return out
 
     result = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height-page_top}" viewBox="0 {page_top} {width} {height-page_top}" '
         f'role="img" aria-labelledby="title desc">',
         f'<title id="title">Root Run contribution replay for {escape(user)}</title>',
         f'<desc id="desc">One seed grows towards {len(active)} real active dates in the public GitHub calendar. '
         'Denser weeks grow a canopy; empty dates stay empty.</desc>',
         '<style>@media(prefers-reduced-motion:reduce){.animated{display:none}.static{display:inline!important}}</style>',
         f'<defs><clipPath id="grove"><rect x="8" y="37" width="{width-16}" height="{height-45}"/></clipPath></defs>',
-        f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="10" fill="{bg}" stroke="{border}"/>',
+        f'<rect x=".5" y="{page_top+.5}" width="{width-1}" height="{height-page_top-1}" rx="10" fill="{bg}" stroke="{border}"/>',
         f'<path d="M{MARGIN-1} {soil_y}H{width-MARGIN+1}" fill="none" stroke="{border}" stroke-width="1"/>',
-        f'<g fill="{ink}" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">'
-        f'<text x="{MARGIN}" y="31" font-size="22" font-weight="700" letter-spacing="1.25">ROOT RUN</text>'
-        f'<text x="{width-MARGIN}" y="30" font-size="18" font-weight="600" text-anchor="end">{len(active)} ACTIVE DAYS</text></g>',
         '<g class="static" style="display:none" clip-path="url(#grove)">',
         *landscape(False),
         f'<g transform="translate({origin:g} {soil_y-4})">{seed()}</g>',
