@@ -50,6 +50,26 @@ Sometimes those solutions become companies or products.
 *Screenshot values are manually transcribed, rounded display values. Account usage values reflect their latest successful refresh; missing metrics are unavailable. Streaks reflect the last recorded sync.*
 <!-- CHATGPT_ACTIVITY_END -->
 
+## Contribution arcade
+
+Two ways to play back the same [GitHub contribution calendar](https://github.com/hendoctor#contribution-graph). The workflow checks for updates every 15 minutes; GitHub’s graph can take longer to catch up.
+
+### Snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-snake.svg">
+  <img alt="Purple snake eating green squares from James’s GitHub contribution graph" src="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-snake.svg">
+</picture>
+
+### Breakout
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-breakout-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-breakout.svg">
+  <img alt="A paddle bounces a ball to break green squares from James’s GitHub contribution graph" src="https://raw.githubusercontent.com/hendoctor/hendoctor/contribution-snake/github-breakout.svg">
+</picture>
+
 ## What I'm building
 
 🤖 **AI agents** that actually do work  
