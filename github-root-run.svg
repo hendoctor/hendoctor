@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="721" height="177" viewBox="0 0 721 177" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="721" height="154" viewBox="0 23 721 154" role="img" aria-labelledby="title desc">
 <title id="title">Root Run contribution replay for hendoctor</title>
 <desc id="desc">One seed grows towards 181 real active dates in the public GitHub calendar. Denser weeks grow a canopy; empty dates stay empty.</desc>
 <style>@media(prefers-reduced-motion:reduce){.animated{display:none}.static{display:inline!important}}</style>
 <defs><clipPath id="grove"><rect x="8" y="37" width="705" height="132"/></clipPath></defs>
-<rect x=".5" y=".5" width="720" height="176" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x=".5" y="23.5" width="720" height="153" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
 <path d="M15 156H706" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<g fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Consolas,monospace"><text x="16" y="31" font-size="22" font-weight="700" letter-spacing="1.25">ROOT RUN</text><text x="705" y="30" font-size="18" font-weight="600" text-anchor="end">181 ACTIVE DAYS</text></g>
 <g class="static" style="display:none" clip-path="url(#grove)">
 <path d="M360.5 153 C360.005 155 359.45 151 359 154" fill="none" stroke="#6c8055" stroke-width="1.7" stroke-linecap="round"/>
 <path d="M359 154 C354.71 156 349.9 150 346 153" fill="none" stroke="#6c8055" stroke-width="1.7" stroke-linecap="round"/>
