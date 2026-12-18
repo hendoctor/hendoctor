@@ -13,7 +13,7 @@
 
 ![Profile Views](https://komarev.com/ghpvc/?username=hendoctor&label=PROFILE+VIEWS&color=166534&style=for-the-badge)
 
-[ChatGPT stats](#chatgpt-activity) · [Building](#what-im-building) · [Recent work](#recent-work) · [Stack](#the-stack) · [Principles](#things-i-believe)
+[Projects](#selected-projects) · [ChatGPT stats](#chatgpt-activity) · [Building](#what-im-building) · [Recent work](#recent-work) · [Stack](#the-stack) · [Principles](#things-i-believe)
 
 </div>
 
@@ -28,6 +28,12 @@ I also founded **[RootedAI](https://rootedai.tech)** because I think most compan
 I play with code. I lead engineers, builders, creatives, and business executives. I design and architect systems. I build software to fix things that annoy me.
 
 Sometimes those solutions become companies or products.
+
+## Selected projects
+
+- **[The World We Grow](https://the-world-we-grow.proud-toast-4182.chatgpt.site)**: Play as Cedar in a 3D forest, where clearing a creek jam opens a new route.
+- **[ProView](https://rootedai.tech/work/proview)**: Athletes submit clips and get feedback from professional reviewers through video annotations and recordings.
+- **[Nestwise](https://rootedai.tech/work/nestwise)**: Look up products by barcode and make sense of their ingredients.
 
 <!-- CHATGPT_ACTIVITY_START -->
 ## ChatGPT activity
@@ -84,7 +90,8 @@ Sometimes those solutions become companies or products.
 🪺 **Nestwise** product intelligence for families  
 ⚙️ **Developer tooling** for AI-native engineering  
 🧠 **Reusable agent skills** that make useful workflows easier to repeat and improve  
-🧪 **Side projects** that usually start with *"wait, couldn't I just build this?"*
+🎮 **Interactive worlds & visual storytelling** through playable 3D spaces and scroll-driven experiences  
+🔒 **Local-first AI & personal systems** with locally hosted models, private workflows, and an Obsidian knowledge base
 
 My favorite architecture, once the problem is worth solving:
 
@@ -98,9 +105,23 @@ messy problem → software → automation → AI → delete unnecessary work
 
 Developing an AI-assisted workflow for ongoing code maintenance: investigate an issue, make a focused improvement, and prepare a reviewable pull request with a clear summary of changes, validation, and remaining risks.
 
+### 🎮 The World We Grow
+
+A playable browser adventure set in a forest creek. Clear a log jam and watch the water find its way downstream, opening a route under the bridge.
+
+[Play the web demo →](https://the-world-we-grow.proud-toast-4182.chatgpt.site)
+
+### 🎥 ProView
+
+Built a video review workflow where athletes submit clips and professional reviewers annotate them and record feedback.
+
+[Read the case study →](https://rootedai.tech/work/proview)
+
 ### 🪺 Nestwise
 
-Building product intelligence for families, with product search, barcode lookup, and personalized AI explanations as the focus. I'm working on making product and ingredient information easier to understand, with clear sources and thoughtful handling of personal context.
+Building a mobile-first product and ingredient lookup experience for families. Offline barcode scanning and shared household profiles are in development.
+
+[Read the case study →](https://rootedai.tech/work/nestwise)
 
 ### 🏗️ Enterprise platforms
 
@@ -154,13 +175,12 @@ The tools vary by problem. This is the toolbox I work across.
 ![GitHub Copilot](https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white)
 ![Microsoft Copilot](https://img.shields.io/badge/Microsoft_Copilot-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
 ![Copilot Studio](https://img.shields.io/badge/Copilot_Studio-742774?style=for-the-badge&logo=microsoft&logoColor=white)
-![Lovable](https://img.shields.io/badge/Lovable-L5_Diamond-FF4B8B?style=for-the-badge)
+![Lovable](https://img.shields.io/badge/Lovable-FF4B8B?style=for-the-badge)
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-Tool_Orchestration-181717?style=for-the-badge)
 ![AI Agents](https://img.shields.io/badge/AI_Agents-Multi--Agent_Systems-412991?style=for-the-badge)
 ![RAG](https://img.shields.io/badge/RAG-Retrieval_Augmented_Generation-334155?style=for-the-badge)
-![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-Production_Workflows-0F766E?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Reusable_Workflows-0F766E?style=for-the-badge)
 ![Context Engineering](https://img.shields.io/badge/Context_Engineering-Connected_Knowledge-334155?style=for-the-badge)
 
@@ -198,11 +218,22 @@ The tools vary by problem. This is the toolbox I work across.
 ![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
 ![Resend](https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white)
 ![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![Recharts](https://img.shields.io/badge/Recharts-22B5BF?style=for-the-badge&logo=chartdotjs&logoColor=white)
 ![Maps](https://img.shields.io/badge/Maps-Geospatial_Apps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)
 ![Analytics](https://img.shields.io/badge/Product_Analytics-Instrument_Everything-1D4AFF?style=for-the-badge)
 ![Payments](https://img.shields.io/badge/Payments-Commerce_&_Billing-635BFF?style=for-the-badge)
+
+### `> interactive 3D`
+
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![React Three Fiber](https://img.shields.io/badge/React_Three_Fiber-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![WebGL](https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white)
+
+### `> local-first`
+
+![LM Studio](https://img.shields.io/badge/LM_Studio-6253DD?style=for-the-badge)
+![Tailscale](https://img.shields.io/badge/Tailscale-181717?style=for-the-badge&logo=tailscale&logoColor=white)
+![Obsidian](https://img.shields.io/badge/Obsidian-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white)
 
 ### `> architecture`
 
@@ -213,7 +244,6 @@ The tools vary by problem. This is the toolbox I work across.
 ![Observability](https://img.shields.io/badge/Observability-Logs_·_Metrics_·_Tracing-181717?style=for-the-badge)
 ![Security](https://img.shields.io/badge/Security-Secure_by_Design-166534?style=for-the-badge)
 ![Automation](https://img.shields.io/badge/Automation-Delete_Boring_Work-F59E0B?style=for-the-badge)
-![Developer Experience](https://img.shields.io/badge/Developer_Experience-High_Leverage-0F766E?style=for-the-badge)
 
 ## Things I believe
 
@@ -288,7 +318,7 @@ And lastly:
 Enterprise scale reflects the supply-chain environment I support.
 
 ![Founder](https://img.shields.io/badge/Founder-RootedAI-166534?style=flat-square)
-![Lovable](https://img.shields.io/badge/Lovable-L5_Diamond-FF4B8B?style=flat-square)
+![Lovable](https://img.shields.io/badge/Lovable-FF4B8B?style=flat-square)
 ![Scale](https://img.shields.io/badge/Enterprise_Scale-$2B%2B_Supply_Chain-0F766E?style=flat-square)
 ![Restaurants](https://img.shields.io/badge/Restaurants-3,200%2B-334155?style=flat-square)
 ![Builder](https://img.shields.io/badge/Status-Probably_Building_Something-181717?style=flat-square)
