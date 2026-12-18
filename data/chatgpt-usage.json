@@ -2,22 +2,15 @@
   "schemaVersion": 1,
   "accounts": {
     "personal": {
-      "source": "screenshot",
-      "fetchedAt": "2026-11-11T17:42:39Z",
+      "source": "account/usage/read",
+      "fetchedAt": "2026-12-18T11:07:32Z",
       "profileHandle": "jmhenn_",
       "summary": {
-        "lifetimeTokens": null,
-        "peakDailyTokens": null,
-        "longestRunningTurnSec": null,
-        "currentStreakDays": null,
-        "longestStreakDays": null
-      },
-      "snapshotDisplay": {
-        "lifetimeTokens": "9B",
-        "peakDailyTokens": "680.5M",
-        "longestRunningTurnSec": "2d 9h",
-        "currentStreakDays": "48 days",
-        "longestStreakDays": "48 days"
+        "lifetimeTokens": 13564571852,
+        "peakDailyTokens": 906284714,
+        "longestRunningTurnSec": 205810,
+        "currentStreakDays": 85,
+        "longestStreakDays": 85
       }
     },
     "work": {
