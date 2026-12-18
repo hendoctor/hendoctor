@@ -1,0 +1,89 @@
+name: Refresh GitHub contribution snake
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/contribution-snake.yml
+
+permissions: {}
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Render GitHub's contribution calendar
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: hendoctor
+          outputs: |
+            dist/github-snake.svg?palette=github-light&color_snake=%238250df
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=%23a475f9
+      - name: Transfer only the images
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: contribution-snake-svg
+          path: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Retrieve both images
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: contribution-snake-svg
+          path: ${{ runner.temp }}/contribution-snake
+      - name: Update the image branch only if a file changed
+        shell: bash
+        env:
+          GENERATED: ${{ runner.temp }}/contribution-snake
+        run: |
+          branch=contribution-snake
+          status=0
+          git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null || status=$?
+          case "$status" in
+            0)
+              git fetch --no-tags origin "refs/heads/$branch:refs/remotes/origin/$branch"
+              git switch --detach "refs/remotes/origin/$branch"
+              ;;
+            2)
+              git switch --orphan "$branch"
+              ;;
+            *) exit "$status" ;;
+          esac
+
+          for file in github-snake.svg github-snake-dark.svg; do
+            test -s "$GENERATED/$file"
+            grep -q '<svg' "$GENERATED/$file"
+            install -m 644 "$GENERATED/$file" "$file"
+          done
+          git add -- github-snake.svg github-snake-dark.svg
+          if git diff --cached --quiet; then
+            echo 'The contribution image is already current.'
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh contribution snake'
+          git push origin "HEAD:refs/heads/$branch"
