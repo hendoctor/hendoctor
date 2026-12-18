@@ -31,7 +31,8 @@ Sometimes those solutions become companies or products.
 
 ## Selected projects
 
-- **[The World We Grow](https://the-world-we-grow.proud-toast-4182.chatgpt.site)**: Play as Cedar in a 3D forest, where clearing a creek jam opens a new route.
+- **[AI Engineering](https://github.com/hendoctor/ai-engineer)**: A public playbook for building and operating AI workflows, with reusable skills, reviewer prompts, and offline demos.
+- **[The World We Grow](https://the-world-we-grow.proud-toast-4182.chatgpt.site)**: Play as Cedar in a 3D forest, where clearing a creek jam opens a new route. [Source code →](https://github.com/hendoctor/the-world-we-grow)
 - **[ProView](https://rootedai.tech/work/proview)**: Athletes submit clips and get feedback from professional reviewers through video annotations and recordings.
 - **[Nestwise](https://rootedai.tech/work/nestwise)**: Look up products by barcode and make sense of their ingredients.
 
@@ -144,6 +145,7 @@ The tools vary by problem. This is the toolbox I work across.
 ### `> ship`
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
@@ -154,6 +156,7 @@ The tools vary by problem. This is the toolbox I work across.
 ![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=for-the-badge&logo=reacthookform&logoColor=white)
 ![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Deno + Supabase Edge Functions](https://img.shields.io/badge/Deno-Supabase_Edge_Functions-111827?style=for-the-badge&logo=deno&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
@@ -163,6 +166,7 @@ The tools vary by problem. This is the toolbox I work across.
 
 ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![SQL + PL/pgSQL](https://img.shields.io/badge/SQL-PL%2FpgSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Azure SQL](https://img.shields.io/badge/Azure_SQL-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Microsoft Fabric](https://img.shields.io/badge/Microsoft_Fabric-5B5FC7?style=for-the-badge&logo=microsoft&logoColor=white)
 ![Azure Data Factory](https://img.shields.io/badge/Azure_Data_Factory-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
@@ -228,6 +232,8 @@ The tools vary by problem. This is the toolbox I work across.
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![React Three Fiber](https://img.shields.io/badge/React_Three_Fiber-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![WebGL](https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white)
+![Rapier](https://img.shields.io/badge/Rapier-3D_Physics-334155?style=for-the-badge)
+![Web Audio API](https://img.shields.io/badge/Web_Audio_API-6D28D9?style=for-the-badge)
 
 ### `> local-first`
 
@@ -240,6 +246,7 @@ The tools vary by problem. This is the toolbox I work across.
 ![REST APIs](https://img.shields.io/badge/REST_APIs-Integration-334155?style=for-the-badge)
 ![Event Driven](https://img.shields.io/badge/Event_Driven-Architecture-0F766E?style=for-the-badge)
 ![RBAC](https://img.shields.io/badge/RBAC-Identity_&_Authorization-0078D4?style=for-the-badge)
+![Row-level security](https://img.shields.io/badge/Row--Level_Security-0F766E?style=for-the-badge)
 ![Human in the Loop](https://img.shields.io/badge/Human--in--the--Loop-Agent_Governance-412991?style=for-the-badge)
 ![Observability](https://img.shields.io/badge/Observability-Logs_·_Metrics_·_Tracing-181717?style=for-the-badge)
 ![Security](https://img.shields.io/badge/Security-Secure_by_Design-166534?style=for-the-badge)
