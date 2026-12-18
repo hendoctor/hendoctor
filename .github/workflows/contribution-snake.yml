@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Render both games from the same public contribution calendar
+      - name: Render all three games from the same public contribution calendar
         run: python3 .github/scripts/contribution_breakout.py --user hendoctor --output-dir dist
       - name: Transfer only the images
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -38,6 +38,8 @@ jobs:
             dist/github-snake-dark.svg
             dist/github-breakout.svg
             dist/github-breakout-dark.svg
+            dist/github-tetris.svg
+            dist/github-tetris-dark.svg
           if-no-files-found: error
           retention-days: 1
 
@@ -50,7 +52,7 @@ jobs:
     steps:
       - name: Check out the profile repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: Retrieve all four images
+      - name: Retrieve all six images
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: contribution-snake-svg
@@ -74,10 +76,10 @@ jobs:
             *) exit "$status" ;;
           esac
 
-          files=(github-snake.svg github-snake-dark.svg github-breakout.svg github-breakout-dark.svg)
+          files=(github-snake.svg github-snake-dark.svg github-breakout.svg github-breakout-dark.svg github-tetris.svg github-tetris-dark.svg)
           for file in "${files[@]}"; do
             test -s "$GENERATED/$file"
-            grep -q '<svg' "$GENERATED/$file"
+            python3 -c 'import sys, xml.etree.ElementTree as ET; root = ET.parse(sys.argv[1]).getroot(); assert root.tag == "{http://www.w3.org/2000/svg}svg"' "$GENERATED/$file"
             install -m 644 "$GENERATED/$file" "$file"
           done
           git add -- "${files[@]}"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the public GitHub contribution calendar as two looping Breakout SVGs."""
+"""Render the public GitHub contribution calendar as looping arcade SVGs."""
 from __future__ import annotations
 
 import argparse
@@ -254,6 +254,73 @@ def render_snake(tiles, user: str, dark: bool) -> str:
     return "\n".join(result) + "\n"
 
 
+def render_week_stack(tiles, user: str, dark: bool) -> str:
+    """Replay the calendar one week at a time, retaining each exact day."""
+    bg, border, _, greens, accent, ink = DARK if dark else LIGHT
+    top, height = 48, 160
+    columns = 1 + max(c for c, _, _ in tiles)
+    width = 2 * MARGIN + columns * STEP
+    active = sorted((c, r, level) for c, r, level in tiles if level)
+    span = 0.42 + 0.12 * (columns - 1) + 0.81 + 2.6
+
+    def times(*values):
+        return ";".join(f"{t / span:.6f}" for t in values)
+
+    def tile(c, r, level):
+        x, y = MARGIN + c * STEP, top + r * STEP
+        return (f'<rect class="day" data-week="{c}" data-day="{r}" data-level="{level}" '
+                f'x="{x}" y="{y}" width="{SIZE}" height="{SIZE}" rx="1.4" '
+                f'fill="{greens[level - 1]}"/>')
+
+    result = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<title id="title">Tetris Replay for {escape(user)}</title>',
+        f'<desc id="desc">GitHub contribution weeks drop into place, reconstructing the public '
+        f'calendar with {len(active)} active days. Empty days remain blank.</desc>',
+        '<style>@media(prefers-reduced-motion:reduce){.animated{display:none}.static{display:inline!important}}</style>',
+        f'<defs><clipPath id="well"><rect x="{MARGIN-2}" y="43" width="{width-2*MARGIN+2}" height="98"/></clipPath></defs>',
+        f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="10" fill="{bg}" stroke="{border}"/>',
+        f'<g fill="{ink}" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">'
+        f'<text x="{MARGIN}" y="31" font-size="22" font-weight="700" letter-spacing="1.25">TETRIS REPLAY</text>'
+        f'<text x="{width-MARGIN}" y="30" font-size="18" font-weight="600" text-anchor="end">{len(active)} ACTIVE DAYS</text></g>',
+        f'<path d="M{MARGIN-2} 43H{width-MARGIN}M{MARGIN-2} 140H{width-MARGIN}" '
+        f'fill="none" stroke="{border}"/>',
+        '<g class="static" style="display:none">',
+        *(tile(c, r, level) for c, r, level in active),
+        '</g>',
+        '<g class="animated" clip-path="url(#well)">',
+    ]
+    by_week = {}
+    for c, r, level in active:
+        by_week.setdefault(c, []).append((r, level))
+    for c, days in by_week.items():
+        start = 0.42 + 0.12 * c
+        impact = start + 0.69
+        result.extend([
+            f'<g class="week" data-week="{c}" transform="translate(0 -112)">',
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'values="0 -112;0 -112;0 0;0 -3;0 0;0 0" '
+            f'keyTimes="{times(0, start, impact, impact + .05, impact + .12, span)}" '
+            f'calcMode="spline" keySplines="0 0 1 1;.35 0 .8 .55;.16 .6 .45 1;.3 0 .9 .67;0 0 1 1" '
+            f'dur="{span:.3f}s" repeatCount="indefinite"/>',
+            *(tile(c, r, level) for r, level in days),
+            '</g>',
+        ])
+        x = MARGIN + c * STEP
+        result.append(
+            f'<path d="M{x} 140h{SIZE}" stroke="{accent}" stroke-width="2" stroke-linecap="round" opacity="0">'
+            f'<animate attributeName="opacity" values="0;0;.8;0;0" '
+            f'keyTimes="{times(0, impact, impact + .028, impact + .24, span)}" '
+            f'dur="{span:.3f}s" repeatCount="indefinite"/></path>')
+    if not active:
+        result.append(f'<text x="{width/2:g}" y="100" text-anchor="middle" fill="{ink}" '
+                      f'font-family="monospace" font-size="15">No active days in this calendar</text>')
+    result.extend(["</g>", "</svg>"])
+    return "\n".join(result) + "\n"
+
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--user", required=True)
@@ -266,6 +333,8 @@ def main():
             for name, dark in [("github-breakout.svg", False), ("github-breakout-dark.svg", True)]}
     svgs.update({name: render_snake(tiles, args.user, dark)
                  for name, dark in [("github-snake.svg", False), ("github-snake-dark.svg", True)]})
+    svgs.update({name: render_week_stack(tiles, args.user, dark)
+                 for name, dark in [("github-tetris.svg", False), ("github-tetris-dark.svg", True)]})
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, body in svgs.items():
         (args.output_dir / name).write_text(body, encoding="utf-8")
