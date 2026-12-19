@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="721" height="154" viewBox="0 23 721 154" role="img" aria-labelledby="title desc">
 <title id="title">Root Run contribution replay for hendoctor</title>
-<desc id="desc">One seed grows towards 181 real active dates in the public GitHub calendar. Denser weeks grow a canopy; empty dates stay empty.</desc>
+<desc id="desc">One seed grows towards 182 real active dates in the public GitHub calendar. Denser weeks grow a canopy; empty dates stay empty.</desc>
 <style>@media(prefers-reduced-motion:reduce){.animated{display:none}.static{display:inline!important}}</style>
 <defs><clipPath id="grove"><rect x="8" y="37" width="705" height="132"/></clipPath></defs>
 <rect x=".5" y="23.5" width="720" height="153" rx="10" fill="#0d1117" stroke="#30363d"/>
@@ -289,6 +289,7 @@
 <path d="M697 108.7 Q694.976 107.4 692.4 104" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round"/>
 <path d="M697 121.7 Q699.024 120.4 701.6 117" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round"/>
 <path d="M697 134.7 Q694.976 133.4 692.4 130" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round"/>
+<path d="M697 147.7 Q699.024 146.4 701.6 143" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round"/>
 <path d="M60 70Q61.2 59 60 52" fill="none" stroke="#537c58" stroke-width="1.4" stroke-linecap="round"/>
 <ellipse cx="39" cy="57" rx="11" ry="4" transform="rotate(-19 39 57)" fill="#329b66" fill-opacity="0.34"/>
 <ellipse cx="49" cy="53" rx="13" ry="6" transform="rotate(-25 49 53)" fill="#329b66" fill-opacity="0.43"/>
@@ -495,6 +496,7 @@
 <rect class="day" data-week="52" data-day="3" data-level="1" x="692" y="99" width="10" height="10" rx="1.5" fill="#0e4429"/>
 <rect class="day" data-week="52" data-day="4" data-level="1" x="692" y="112" width="10" height="10" rx="1.5" fill="#0e4429"/>
 <rect class="day" data-week="52" data-day="5" data-level="1" x="692" y="125" width="10" height="10" rx="1.5" fill="#0e4429"/>
+<rect class="day" data-week="52" data-day="6" data-level="1" x="692" y="138" width="10" height="10" rx="1.5" fill="#0e4429"/>
 </g><g class="animated" clip-path="url(#grove)">
 <path d="M360.5 153 C360.005 155 359.45 151 359 154" fill="none" stroke="#537c58" stroke-width="1.7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0.000000;0.106087;0.112317;1.000000" dur="11.5s" repeatCount="indefinite"/></path>
 <path d="M359 154 C354.71 156 349.9 150 346 153" fill="none" stroke="#537c58" stroke-width="1.7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0.000000;0.112317;0.121098;1.000000" dur="11.5s" repeatCount="indefinite"/></path>
@@ -779,6 +781,7 @@
 <path d="M697 108.7 Q694.976 107.4 692.4 104" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0.000000;0.394817;0.413078;1.000000" dur="11.5s" repeatCount="indefinite"/></path>
 <path d="M697 121.7 Q699.024 120.4 701.6 117" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0.000000;0.384869;0.403130;1.000000" dur="11.5s" repeatCount="indefinite"/></path>
 <path d="M697 134.7 Q694.976 133.4 692.4 130" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0.000000;0.374921;0.393182;1.000000" dur="11.5s" repeatCount="indefinite"/></path>
+<path d="M697 147.7 Q699.024 146.4 701.6 143" fill="none" stroke="#66936b" stroke-width=".75" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0.000000;0.364973;0.383234;1.000000" dur="11.5s" repeatCount="indefinite"/></path>
 <path d="M60 70Q61.2 59 60 52" fill="none" stroke="#537c58" stroke-width="1.4" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0.000000;0.497391;0.533913;1.000000" dur="11.5s" repeatCount="indefinite"/></path>
 <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.000000;0.516522;0.558261;1.000000" dur="11.5s" repeatCount="indefinite"/><ellipse cx="39" cy="57" rx="11" ry="4" transform="rotate(-19 39 57)" fill="#329b66" fill-opacity="0.34"/></g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.000000;0.522609;0.564348;1.000000" dur="11.5s" repeatCount="indefinite"/><ellipse cx="49" cy="53" rx="13" ry="6" transform="rotate(-25 49 53)" fill="#329b66" fill-opacity="0.43"/></g>
@@ -985,5 +988,6 @@
 <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.000000;0.406121;0.429599;1.000000" dur="11.5s" repeatCount="indefinite"/><rect class="day" data-week="52" data-day="3" data-level="1" x="692" y="99" width="10" height="10" rx="1.5" fill="#0e4429"/></g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.000000;0.396173;0.419651;1.000000" dur="11.5s" repeatCount="indefinite"/><rect class="day" data-week="52" data-day="4" data-level="1" x="692" y="112" width="10" height="10" rx="1.5" fill="#0e4429"/></g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.000000;0.386225;0.409704;1.000000" dur="11.5s" repeatCount="indefinite"/><rect class="day" data-week="52" data-day="5" data-level="1" x="692" y="125" width="10" height="10" rx="1.5" fill="#0e4429"/></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.000000;0.376278;0.399756;1.000000" dur="11.5s" repeatCount="indefinite"/><rect class="day" data-week="52" data-day="6" data-level="1" x="692" y="138" width="10" height="10" rx="1.5" fill="#0e4429"/></g>
 </g>
 </svg>
