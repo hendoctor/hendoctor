@@ -39,7 +39,7 @@ Sometimes those solutions become companies or products.
 <!-- CHATGPT_ACTIVITY_START -->
 ## ChatGPT activity
 
-![Personal ChatGPT lifetime tokens: 15,468,388,409](https://img.shields.io/badge/Personal_ChatGPT-15%2C468%2C388%2C409_lifetime_tokens-166534?style=for-the-badge)
+![Personal ChatGPT lifetime tokens: 15,473,536,288](https://img.shields.io/badge/Personal_ChatGPT-15%2C473%2C536%2C288_lifetime_tokens-166534?style=for-the-badge)
 ![Work ChatGPT lifetime tokens: 3.8B](https://img.shields.io/badge/Work_ChatGPT-3.8B_lifetime_tokens-0078D4?style=for-the-badge)
 
 | Metric | Personal | Work |
