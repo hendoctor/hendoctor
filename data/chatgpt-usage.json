@@ -3,14 +3,14 @@
   "accounts": {
     "personal": {
       "source": "account/usage/read",
-      "fetchedAt": "2026-12-19T12:04:33Z",
+      "fetchedAt": "2026-12-20T12:00:51Z",
       "profileHandle": "jmhenn_",
       "summary": {
-        "lifetimeTokens": 15468388409,
+        "lifetimeTokens": 15473536288,
         "peakDailyTokens": 1517357910,
         "longestRunningTurnSec": 205810,
-        "currentStreakDays": 87,
-        "longestStreakDays": 87
+        "currentStreakDays": 88,
+        "longestStreakDays": 88
       }
     },
     "work": {
