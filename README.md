@@ -45,12 +45,12 @@ Sometimes those solutions become companies or products.
 | Metric | Personal | Work |
 | --- | --- | --- |
 | Profile | [@jmhenn_](https://chatgpt.com/u/jmhenn_) | `@james.hennahane` |
-| Lifetime tokens | 19,718,575,716 | 4.6B |
+| Lifetime tokens | 19,718,575,716 | 4.7B |
 | Peak tokens | 2,082,587,389 | 160.6M |
 | Longest task | 2d 9h 10m 10s | 6d 13h |
 | Longest streak | 94 days | 62 days |
-| Streak at last sync | 94 days | 2 days |
-| Last Sync | 2026-12-26 12:00 UTC | Not synced |
+| Streak at last sync | 94 days | 0 days |
+| Last Sync | 2026-12-26 12:00 UTC | 2026-12-27 11:57 UTC |
 
 *Screenshot values are manually transcribed, rounded display values. Account usage values reflect their latest successful refresh; missing metrics are unavailable. Streaks reflect the last recorded sync.*
 <!-- CHATGPT_ACTIVITY_END -->
