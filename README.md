@@ -39,18 +39,18 @@ Sometimes those solutions become companies or products.
 <!-- CHATGPT_ACTIVITY_START -->
 ## ChatGPT activity
 
-![Personal ChatGPT lifetime tokens: 22,571,012,979](https://img.shields.io/badge/Personal_ChatGPT-22%2C571%2C012%2C979_lifetime_tokens-166534?style=for-the-badge)
+![Personal ChatGPT lifetime tokens: 22,698,598,297](https://img.shields.io/badge/Personal_ChatGPT-22%2C698%2C598%2C297_lifetime_tokens-166534?style=for-the-badge)
 ![Work ChatGPT lifetime tokens: 3.8B](https://img.shields.io/badge/Work_ChatGPT-3.8B_lifetime_tokens-0078D4?style=for-the-badge)
 
 | Metric | Personal | Work |
 | --- | --- | --- |
 | Profile | [@jmhenn_](https://chatgpt.com/u/jmhenn_) | `@james.hennahane` |
-| Lifetime tokens | 22,571,012,979 | 4.7B |
+| Lifetime tokens | 22,698,598,297 | 4.7B |
 | Peak tokens | 2,082,587,389 | 160.6M |
 | Longest task | 2d 9h 10m 10s | 6d 13h |
 | Longest streak | 100 days | 62 days |
 | Streak at last sync | 100 days | 0 days |
-| Last Sync | 2027-01-01 12:05 UTC | 2027-01-02 11:58 UTC |
+| Last Sync | 2027-01-02 11:56 UTC | 2027-01-02 11:58 UTC |
 
 *Screenshot values are manually transcribed, rounded display values. Account usage values reflect their latest successful refresh; missing metrics are unavailable. Streaks reflect the last recorded sync.*
 <!-- CHATGPT_ACTIVITY_END -->
